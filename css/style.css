@@ -8,20 +8,20 @@
   /* the homepage's "paper & glass" palette: porcelain paper, ink-blue text, one
      baby-blue accent in three strengths — --sky the colour itself (glow, selection,
      highlighter), --accent-soft a step deeper for marks, --accent a denim that reads
-     as text (4.6:1 on the paper) */
-  --bg: #f4f6f8;
-  --bg-rgb: 244 246 248;
-  --paper: #fafbfc;
+     as text (5.1:1 on the paper) */
+  --bg: #f4f7fa;
+  --bg-rgb: 244 247 250;
+  --paper: #fafbfd;
   --ink: #1a2332;
   --ink-soft: #6b7a8d;
   --ink-mid: #4a5568; /* between ink and ink-soft: quiet but readable (7:1) */
   --ink-faint: #b3b9c2;
   --shade-rgb: 44 70 108; /* shadows: slate with a little blue in it */
   --hairline: rgb(var(--shade-rgb) / 0.1);
-  --sky-rgb: 184 215 242;
-  --accent-rgb: 64 111 158;
+  --sky-rgb: 178 213 246;
+  --accent-rgb: 54 108 164;
   --accent: rgb(var(--accent-rgb));
-  --accent-soft-rgb: 128 177 222;
+  --accent-soft-rgb: 118 174 228;
   --accent-soft: rgb(var(--accent-soft-rgb));
   --link: #2e86c1;
   --shadow: rgb(var(--shade-rgb) / 0.14);
@@ -49,18 +49,18 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0f141a;
-  --bg-rgb: 15 20 26;
-  --paper: #171d25;
+  --bg: #0e141c;
+  --bg-rgb: 14 20 28;
+  --paper: #161d27;
   --ink: #e6e9ee;
   --ink-soft: #949cab;
   --ink-mid: #b8bfcb;
   --ink-faint: #4f5866;
   --shade-rgb: 0 0 0;
   --hairline: rgba(255, 255, 255, 0.09);
-  --sky-rgb: 169 205 238;
-  --accent-rgb: 169 205 238; /* at night the baby blue itself reads as text */
-  --accent-soft-rgb: 128 177 222;
+  --sky-rgb: 162 204 244;
+  --accent-rgb: 162 204 244; /* at night the baby blue itself reads as text */
+  --accent-soft-rgb: 118 174 228;
   --link: #6db3e6;
   --shadow: rgba(0, 0, 0, 0.55);
 
@@ -70,8 +70,8 @@
   --glass-border-hi: rgb(255 255 255 / 0.1);
   --glass-shadow: 0 8px 40px rgb(0 0 0 / 0.22);
   --glass-shadow-hover: 0 12px 48px rgb(0 0 0 / 0.32);
-  --glow-rgb: 70 125 185;
-  --glow-a: 0.26;
+  --glow-rgb: 62 120 192;
+  --glow-a: 0.28;
   color-scheme: dark;
 }
 
