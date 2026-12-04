@@ -756,39 +756,73 @@ document.getElementById("footerCopy").textContent = SITE.copyright;
   document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(tick); });
 })();
 
-// ---------- soundtrack: a record that spins while the Spotify player plays ----------
+// ---------- soundtrack: a little record that plays the 30-second Apple Music preview ----------
+// The same record as the homepage's: a click fades the preview in, another fades
+// it out and stops the record where it is. While it plays the cover spins, the
+// bars move, the ring fills with the preview and stardust glints drift up; when
+// it ends the title glows once. If the preview cannot load, the record hides.
 (function soundtrack() {
-  if (typeof SOUNDTRACK === "undefined" || !SOUNDTRACK.spotify) return;
+  if (typeof SOUNDTRACK === "undefined" || !SOUNDTRACK.preview) return;
   const root = document.getElementById("soundtrack"), disc = document.getElementById("stDisc");
-  const panel = document.getElementById("stPanel"), embed = document.getElementById("stEmbed");
+  const audio = document.getElementById("stAudio"), progress = document.getElementById("stProgress");
+  const sky = document.getElementById("stSky");
+  if (!audio.canPlayType("audio/mp4")) return;
+  audio.src = SOUNDTRACK.preview;
+  document.getElementById("stCover").src = SOUNDTRACK.cover || "";
   document.getElementById("stTitle").textContent = SOUNDTRACK.title || "";
   document.getElementById("stArtist").textContent = SOUNDTRACK.artist || "";
-  const alt = document.getElementById("stAlt");
-  if (SOUNDTRACK.youtube) alt.href = `https://www.youtube.com/watch?v=${encodeURIComponent(SOUNDTRACK.youtube)}`;
-  else { alt.href = `https://open.spotify.com/track/${encodeURIComponent(SOUNDTRACK.spotify)}`; alt.firstChild.textContent = "Open on Spotify "; }
+  disc.setAttribute("aria-label", `Play a 30-second preview of ${SOUNDTRACK.title} by ${SOUNDTRACK.artist}`);
   root.hidden = false;
-  let ctrl = null, loading = false, wantPlay = false;
-  const setPlaying = (p) => { root.classList.toggle("playing", p); disc.setAttribute("aria-pressed", String(p)); disc.setAttribute("aria-label", p ? "Pause the soundtrack" : "Play the soundtrack"); };
-  function loadPlayer() {
-    if (loading) return; loading = true;
-    window.onSpotifyIframeApiReady = (API) => {
-      API.createController(embed, { uri: `spotify:track:${SOUNDTRACK.spotify}`, width: "100%", height: 80 }, (c) => {
-        ctrl = c;
-        c.addListener("playback_update", (e) => setPlaying(!e.data.isPaused));
-        c.addListener("ready", () => { if (wantPlay) c.play(); });
-      });
-    };
-    const sc = document.createElement("script"); sc.src = "https://open.spotify.com/embed/iframe-api/v1"; sc.async = true;
-    document.head.appendChild(sc);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let fade = 0, ringRaf = 0, glints = 0;
+  function ramp(to, ms, done) {
+    cancelAnimationFrame(fade);
+    const from = audio.volume, t0 = performance.now();
+    (function step(now) {
+      const k = Math.min(1, (now - t0) / ms);
+      audio.volume = from + (to - from) * (1 - Math.pow(1 - k, 2));
+      if (k < 1) fade = requestAnimationFrame(step); else if (done) done();
+    })(t0);
   }
-  const open = () => { panel.hidden = false; root.classList.add("open"); };
-  disc.addEventListener("click", () => {
-    open();
-    if (!ctrl) { wantPlay = true; loadPlayer(); return; }
-    ctrl.togglePlay();
+  function ring() {
+    progress.style.strokeDashoffset = String(100 - (100 * audio.currentTime) / (audio.duration || 30));
+    if (!audio.paused) ringRaf = requestAnimationFrame(ring);
+  }
+  function glint() {
+    if (reduced || !root.classList.contains("playing")) return;
+    const g = document.createElement("i");
+    g.className = "st-glint";
+    g.style.setProperty("--dx", (Math.random() * 28 - 14).toFixed(1) + "px");
+    g.style.setProperty("--s", (8 + Math.random() * 7).toFixed(1) + "px");
+    g.style.setProperty("--r", (Math.random() * 60 - 30).toFixed(0) + "deg");
+    g.addEventListener("animationend", () => g.remove());
+    sky.appendChild(g);
+  }
+  function ui(on) {
+    root.classList.toggle("playing", on);
+    if (on) root.classList.add("started");
+    disc.setAttribute("aria-pressed", String(on));
+    clearInterval(glints); cancelAnimationFrame(ringRaf);
+    if (on) { glint(); glints = setInterval(glint, 1900); ringRaf = requestAnimationFrame(ring); }
+  }
+  function play() {
+    root.classList.remove("ended");
+    audio.volume = 0;
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => stop(true));
+    ui(true); ramp(0.6, 1400);
+  }
+  function stop(now) {
+    ui(false);
+    if (now) { audio.pause(); return; }
+    ramp(0, 500, () => audio.pause());
+  }
+  disc.addEventListener("click", () => (root.classList.contains("playing") ? stop(false) : play()));
+  audio.addEventListener("error", () => { stop(true); root.hidden = true; });
+  audio.addEventListener("ended", () => {
+    stop(true); root.classList.add("ended"); progress.style.strokeDashoffset = "0";
+    setTimeout(() => { audio.currentTime = 0; root.classList.remove("started"); progress.style.strokeDashoffset = "100"; }, 1600);
   });
-  document.getElementById("stClose").addEventListener("click", () => { panel.hidden = true; root.classList.remove("open"); });
-  if (Q.has("st")) { open(); loadPlayer(); }   // debug: show the player without playing
 })();
 
 // ---------- intro: on arrival a run of photographs sweeps across once (nothing follows the mouse) ----------

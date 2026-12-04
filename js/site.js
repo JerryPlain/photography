@@ -85,12 +85,12 @@ const PASSPORT = {
   VENUE_COUNTRY: { Singapore: "Singapore", Tokyo: "Japan", Munich: "Germany", Berlin: "Germany", Frankfurt: "Germany" },
 };
 
-// 背景音乐（Spotify 官方播放器）。spotify 填曲目 ID（open.spotify.com/track/<ID>），youtube 填视频 ID。
-// 留空 spotify 则不显示唱片。浏览器不允许网页自动放音乐，访客点唱片才会播放。
+// 背景音乐：Apple Music 的 30 秒官方试听（iTunes Search API 的 previewUrl），点唱片才会播放。
+// cover 是这首歌的封面（assets/ 里的图片）。preview 留空则不显示唱片。
 const SOUNDTRACK = {
   title: "The greatest",
   artist: "Lana Del Rey",
-  spotify: "6ERZ30cRjVWGtVLhczX9aL",
-  youtube: "EqOwBkxhSZI",
+  preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/15/ea/99/15ea99b2-9ced-4b93-b7df-9ff8ac50e008/mzaf_8743882760504044867.plus.aac.p.m4a",
+  cover: "assets/the-greatest.jpg",
 };
 
