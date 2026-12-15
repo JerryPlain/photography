@@ -1,29 +1,31 @@
 /* ============================================================
    Shijie Zhou — Photography Gallery
-   Porcelain paper, glass cards, one baby-blue accent, an orderly grid —
-   the homepage's "paper & glass" look. Dark mode brings the stars.
+   Warm paper, glass cards, one apricot accent, an orderly grid —
+   the homepage's "paper & glass" look. By night a deep
+   blue sky with stars, its accent baby blue.
    ============================================================ */
 
 :root {
-  /* the homepage's "paper & glass" palette: porcelain paper, ink-blue text, one
-     baby-blue accent in three strengths — --sky the colour itself (glow, selection,
-     highlighter), --accent-soft a step deeper for marks, --accent a denim that reads
-     as text (5.1:1 on the paper) */
-  --bg: #f4f7fa;
-  --bg-rgb: 244 247 250;
-  --paper: #fafbfd;
-  --ink: #1a2332;
-  --ink-soft: #6b7a8d;
-  --ink-mid: #4a5568; /* between ink and ink-soft: quiet but readable (7:1) */
-  --ink-faint: #b3b9c2;
-  --shade-rgb: 44 70 108; /* shadows: slate with a little blue in it */
+  /* the homepage's "paper & glass" palette: warm white paper, brown ink, one
+     apricot accent in three strengths — --sky the colour itself (glow, selection,
+     highlighter), --accent-soft a step deeper for marks, --accent a burnt orange that
+     reads as text (4.8:1 on the paper) */
+  --bg: #faf8f5;
+  --bg-rgb: 250 248 245;
+  --paper: #fefdfb;
+  --ink: #2a211a;
+  --ink-rgb: 42 33 26;
+  --ink-soft: #817263;
+  --ink-mid: #5a4e45; /* between ink and ink-soft: quiet but readable (7:1) */
+  --ink-faint: #c4b9ad;
+  --shade-rgb: 104 70 40; /* shadows: a soft brown */
   --hairline: rgb(var(--shade-rgb) / 0.1);
-  --sky-rgb: 178 213 246;
-  --accent-rgb: 54 108 164;
+  --sky-rgb: 255 217 182;
+  --accent-rgb: 171 87 27;
   --accent: rgb(var(--accent-rgb));
-  --accent-soft-rgb: 118 174 228;
+  --accent-soft-rgb: 240 168 108;
   --accent-soft: rgb(var(--accent-soft-rgb));
-  --link: #2e86c1;
+  --link: #ab571b;
   --shadow: rgb(var(--shade-rgb) / 0.14);
 
   /* glass cards, as on the homepage */
@@ -53,6 +55,7 @@
   --bg-rgb: 14 20 28;
   --paper: #161d27;
   --ink: #e6e9ee;
+  --ink-rgb: 26 35 50;
   --ink-soft: #949cab;
   --ink-mid: #b8bfcb;
   --ink-faint: #4f5866;
@@ -1155,8 +1158,8 @@ html.noreveal .reveal, html.noreveal .atlas-side.in, html.noreveal .atlas-frame.
    same navbar, the same heavier headings and the same pills.
    ============================================================ */
 
-/* ground: baby-blue daylight washing down from the top of the page and easing
-   into the paper — the same light as the homepage (one hue, cosine-eased stops,
+/* ground: daylight (apricot; a blue glow at night) washing down from the top
+   of the page and easing into the paper — the same light as the homepage (one hue, cosine-eased stops,
    so no edge or band; it scrolls away with the intro instead of following the
    reader) — and a faint paper grain; the glass blurs both */
 body::before {
@@ -1347,7 +1350,7 @@ body { font-size: 16px; }
 }
 :root[data-theme="dark"] .ct { background: rgb(255 255 255 / 0.05); border-color: rgb(255 255 255 / 0.08); }
 .ct:not(.empty):hover { border-color: rgb(255 255 255 / 0.7); background: var(--glass-hover); transform: translateY(-1px); }
-.ct[aria-selected="true"] { background: rgb(26 35 50 / 0.92); border-color: transparent; box-shadow: 0 2px 12px rgb(26 35 50 / 0.15); }
+.ct[aria-selected="true"] { background: rgb(var(--ink-rgb) / 0.92); border-color: transparent; box-shadow: 0 2px 12px rgb(var(--ink-rgb) / 0.15); }
 :root[data-theme="dark"] .ct[aria-selected="true"] { background: rgb(255 255 255 / 0.9); }
 :root[data-theme="dark"] .ct[aria-selected="true"] .ct-name, :root[data-theme="dark"] .ct[aria-selected="true"] .ct-num { color: #1a2332; }
 .ct.empty { background: transparent; box-shadow: none; border-color: var(--hairline); }
@@ -1376,7 +1379,7 @@ body { font-size: 16px; }
 }
 .back-link { margin-top: 0; }
 
-/* journey play button and the soundtrack in the accent blue */
+/* journey play button and the soundtrack in the accent */
 .jr-play { box-shadow: 0 4px 14px -6px rgb(var(--accent-rgb) / 0.6); }
 
 /* footer: quieter, on a faint rule like the homepage's */
